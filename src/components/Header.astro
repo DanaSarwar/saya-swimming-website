@@ -1,0 +1,207 @@
+---
+import { contact } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+const links = [
+  ['#pool', t.nav.pool],
+  ['#spa', t.nav.spa],
+  ['#kids', t.nav.kids],
+  ['#hygiene', t.nav.hygiene],
+  ['#gym', t.nav.gym],
+  ['#prices', t.nav.prices],
+  ['#visit', t.nav.visit],
+];
+---
+
+<header class="header" data-header>
+  <div class="bar">
+    <a href="#top" class="wordmark" aria-label="Saya Swimming Pool & Fitness — back to top">
+      <span class="wordmark__name">Saya</span>
+      <span class="wordmark__sub">Swimming Pool &amp; Fitness</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+
+    <a class="btn btn--small header__cta" href={contact.maps} target="_blank" rel="noopener">
+      <Icon name="pin" size={16} />
+      {t.hero.ctaMapsShort}
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="sr-only">{t.nav.menu}</span>
+      <span class="menu-btn__lines" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Outside <header> on purpose: the header's blur effect would otherwise
+     trap this full-screen menu inside the header bar. -->
+<div class="mobile-menu" id="mobile-menu" data-menu>
+    <nav aria-label="Mobile">
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="btn btn--solid" href={contact.maps} target="_blank" rel="noopener">
+      <Icon name="pin" size={18} />
+      {t.hero.ctaMaps}
+    </a>
+</div>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--text);
+    transition:
+      background 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .header:global(.is-scrolled) {
+    background: rgba(13, 15, 16, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 1rem var(--gutter);
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    margin-inline-end: auto;
+    position: relative;
+    z-index: 2;
+  }
+  .wordmark__name {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  .wordmark__sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .nav {
+    display: none;
+    gap: 1.8rem;
+  }
+  .nav a {
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .nav a:hover {
+    color: var(--text);
+  }
+
+  .btn--small {
+    min-height: 40px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.7rem;
+  }
+  .header__cta {
+    display: none;
+  }
+
+  /* Hamburger icon that turns into an X */
+  .menu-btn {
+    position: relative;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .menu-btn__lines,
+  .menu-btn__lines::before {
+    position: absolute;
+    inset-inline: 10px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .menu-btn__lines {
+    top: 18px;
+  }
+  .menu-btn__lines::before {
+    content: '';
+    inset-inline: 0;
+    top: 8px;
+  }
+  .menu-btn[aria-expanded='true'] .menu-btn__lines {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded='true'] .menu-btn__lines::before {
+    transform: translateY(-8px) rotate(-90deg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 45; /* above the page, below the header bar (so the X stays visible) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 6rem var(--gutter) 3rem;
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.4s var(--ease),
+      visibility 0.4s;
+  }
+  .mobile-menu:global(.is-open) {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .mobile-menu nav a {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 10vw, 3rem);
+    font-weight: 300;
+    text-decoration: none;
+  }
+  .mobile-menu .btn {
+    align-self: flex-start;
+  }
+
+  @media (min-width: 1080px) {
+    .nav,
+    .header__cta {
+      display: flex;
+    }
+    .menu-btn,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+// A silent looping background video. It only shows a still poster until it
+// scrolls into view; then the script picks a 720p or 1080p file to play.
+import { withBase } from '../i18n';
+
+interface Props {
+  name: string; // file prefix in /public/videos, e.g. "hero-pool"
+  hd?: boolean; // a 1080p version exists
+  class?: string;
+}
+const { name, hd = false, class: className } = Astro.props;
+---
+
+<video
+  class:list={['loop-video', className]}
+  poster={withBase(`videos/${name}-poster.webp`)}
+  data-src={withBase(`videos/${name}-720.mp4`)}
+  data-src-hd={hd ? withBase(`videos/${name}-1080.mp4`) : undefined}
+  muted
+  loop
+  playsinline
+  preload="none"
+  aria-hidden="true"
+  tabindex="-1"></video>
+
+<style>
+  .loop-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--bg-raised);
+  }
+</style>

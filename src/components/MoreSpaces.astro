@@ -1,0 +1,99 @@
+---
+// A tidy mosaic of the smaller spaces (reception, lockers, shop…).
+import { Picture } from 'astro:assets';
+import { images } from '../data/images';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations();
+const items = [
+  { src: images.entrance, label: t.more.items.entrance },
+  { src: images.shop, label: t.more.items.shop },
+  { src: images.barrierFree, label: t.more.items.barrierFree },
+];
+---
+
+<section class="more container" aria-labelledby="more-title">
+  <h2 id="more-title" data-reveal>{t.more.title}</h2>
+  <ul class="mosaic">
+    {
+      items.map((item, i) => (
+        <li class={`tile tile--${i}`} data-reveal>
+          <Picture
+            src={item.src}
+            alt={item.label}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[480, 800, 1200]}
+            sizes={i === 0 ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 33vw, 50vw'}
+            loading="lazy"
+          />
+          <span>{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .more {
+    padding-block: clamp(5rem, 12vw, 9rem);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    max-width: 12em;
+  }
+  .mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .tile--0 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  .tile :global(picture) {
+    height: 100%;
+  }
+  .tile :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .tile:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .tile span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2.5rem 1rem 0.9rem;
+    background: linear-gradient(transparent, rgba(13, 15, 16, 0.8));
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .mosaic {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .tile {
+      aspect-ratio: 4 / 3;
+    }
+    .tile--0 {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      aspect-ratio: auto;
+    }
+  }
+</style>

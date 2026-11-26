@@ -1,0 +1,128 @@
+---
+import { contact } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+import LoopVideo from './LoopVideo.astro';
+
+const t = useTranslations();
+---
+
+<section class="hero" id="top">
+  <div class="hero__media">
+    <LoopVideo name="hero-pool" hd />
+  </div>
+
+  <div class="hero__content container">
+    <p class="eyebrow hero__eyebrow" data-reveal>{t.hero.eyebrow}</p>
+    <h1 data-reveal>
+      <span class="hero__name">{t.hero.titleLine1}</span>
+      <span class="hero__sub">{t.hero.titleLine2}</span>
+    </h1>
+    <p class="hero__tagline" data-reveal>{t.hero.tagline}</p>
+    <div class="hero__actions" data-reveal>
+      <a class="btn btn--solid" href="#prices">{t.hero.ctaPrimary}</a>
+      <a class="btn" href={contact.maps} target="_blank" rel="noopener"><Icon name="pin" size={18} />{t.hero.ctaMaps}</a>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#intro" aria-label={t.hero.scroll}>
+    <span>{t.hero.scroll}</span>
+    <i aria-hidden="true"></i>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+  }
+  /* Darken the video so white text stays readable */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(13, 15, 16, 0.95) 0%, rgba(13, 15, 16, 0.35) 45%, rgba(13, 15, 16, 0.45) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    padding-block: 8rem 6.5rem;
+  }
+  .hero__eyebrow {
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+  }
+  h1 {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__name {
+    font-size: clamp(5rem, 22vw, 13rem);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+  .hero__sub {
+    font-style: italic;
+    font-size: clamp(1.6rem, 5.5vw, 3.2rem);
+    margin-top: 0.6rem;
+  }
+  .hero__tagline {
+    max-width: 34rem;
+    margin-top: 1.6rem;
+    color: rgba(237, 231, 221, 0.82);
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2.2rem;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 2rem;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .hero__scroll i {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(var(--text), transparent);
+    animation: drip 2.2s var(--ease) infinite;
+    transform-origin: top;
+  }
+  @keyframes drip {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+  @media (min-width: 768px) {
+    .hero__scroll {
+      display: flex;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll i {
+      animation: none;
+    }
+  }
+</style>

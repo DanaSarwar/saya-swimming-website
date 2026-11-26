@@ -1,0 +1,81 @@
+---
+// The home page: just the sections, in order. Each one is its own component.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import FeatureSection from '../components/FeatureSection.astro';
+import Hygiene from '../components/Hygiene.astro';
+import MoreSpaces from '../components/MoreSpaces.astro';
+import Pricing from '../components/Pricing.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { images } from '../data/images';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations();
+---
+
+<BaseLayout>
+  <Header />
+  <main>
+    <Hero />
+    <Intro />
+
+    <FeatureSection
+      id="pool"
+      {...t.pool}
+      video="main-pool"
+      gallery={[
+        { src: images.whirlpool, alt: 'Warm whirlpool · around 37 °C' },
+        { src: images.mainPool, alt: 'Half-Olympic pool' },
+        { src: images.poolShowers, alt: 'Pool showers' },
+        { src: images.lockerRoom, alt: 'Pool locker room' },
+      ]}
+    />
+
+    <FeatureSection
+      id="spa"
+      {...t.spa}
+      video="spa"
+      gallery={[
+        { src: images.sauna, alt: 'Sauna' },
+        { src: images.steamRoom, alt: 'Steam room' },
+      ]}
+    />
+
+    <FeatureSection id="kids" {...t.kids} video="kids-pool">
+      <a class="btn kids-cta" href="#prices" data-open-tab="children">{t.kids.cta}</a>
+    </FeatureSection>
+
+    <Hygiene />
+
+    <FeatureSection
+      id="gym"
+      {...t.gym}
+      video="gym-cardio"
+      gallery={[
+        { src: images.gymTreadmills, alt: 'Cardio area' },
+        { src: images.gymBikes, alt: 'Bikes' },
+        { src: images.gymWeightMachine, alt: 'Strength machines' },
+        { src: images.gymFreeWeights, alt: 'Free weights' },
+        { src: images.zumbaStudio, alt: 'Studio' },
+        { src: images.gymShowers, alt: 'Gym showers' },
+      ]}
+    />
+
+    <MoreSpaces />
+    <Pricing />
+    <Visit />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</BaseLayout>
+
+<style>
+  .kids-cta {
+    justify-self: start;
+    align-self: start;
+  }
+</style>

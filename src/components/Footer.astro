@@ -1,0 +1,68 @@
+---
+import { business, contact } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__name">Saya</p>
+      <p class="footer__sub">Swimming Pool &amp; Fitness · {t.footer.womenOnly} · {business.city}</p>
+    </div>
+    <div class="footer__social">
+      {contact.instagram && <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>}
+      {contact.snapchat && <a href={contact.snapchat} target="_blank" rel="noopener" aria-label="Snapchat"><Icon name="snapchat" /></a>}
+    </div>
+    <p class="footer__legal">© {year} {business.name}. {t.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: 3rem calc(3rem + env(safe-area-inset-bottom));
+  }
+  .footer__inner {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+  .footer__sub,
+  .footer__legal {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .footer__sub {
+    margin-top: 0.5rem;
+  }
+  .footer__social {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  @media (min-width: 768px) {
+    .footer__inner {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .footer__legal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

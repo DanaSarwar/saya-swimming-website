@@ -1,0 +1,204 @@
+---
+// Membership prices with Adults / Children tabs. Prices come from src/data/site.ts.
+import { formatPrice, pricing, whatsappHref } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+const groups = [
+  { id: 'adults', label: t.pricing.tabs.adults, plans: pricing.adults },
+  { id: 'children', label: t.pricing.tabs.children, plans: pricing.children },
+] as const;
+const waHref = whatsappHref(t.pricing.whatsappMessage);
+---
+
+<section class="pricing" id="prices" aria-labelledby="prices-title">
+  <div class="container">
+    <div class="pricing__head">
+      <p class="eyebrow" data-reveal>{t.pricing.eyebrow}</p>
+      <h2 id="prices-title" data-reveal>{t.pricing.title}</h2>
+      <p class="pricing__text" data-reveal>{t.pricing.text}</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label={t.pricing.title} data-reveal>
+      {
+        groups.map((g, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${g.id}`}
+            aria-controls={`panel-${g.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={g.id}
+          >
+            {g.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      groups.map((g, i) => (
+        <div class="panel" role="tabpanel" id={`panel-${g.id}`} aria-labelledby={`tab-${g.id}`} hidden={i !== 0}>
+          <ul class="plans">
+            {g.plans.map((plan) => (
+              <li class:list={['plan', { 'plan--featured': plan.featured }]}>
+                {plan.featured && <span class="plan__badge">{t.pricing.bestValue}</span>}
+                <p class="plan__name">{t.pricing.plans[plan.id]}</p>
+                <p class="plan__price">{formatPrice(plan.amount, plan.currency)}</p>
+                <p class="plan__meta">
+                  {plan.months
+                    ? t.pricing.perMonth(formatPrice(Math.round(plan.amount / plan.months), plan.currency))
+                    : plan.id === 'day'
+                      ? t.pricing.perVisit
+                      : t.pricing.perPeriod}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <p class="pricing__note" data-reveal>
+      <a href={waHref}><Icon name="chat" size={16} />{t.pricing.note}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background: var(--stone);
+    color: var(--stone-ink);
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .pricing .eyebrow {
+    color: var(--muted-on-stone);
+  }
+  .pricing__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  h2 {
+    font-size: clamp(3.2rem, 11vw, 7.5rem);
+  }
+  .pricing__text {
+    color: var(--muted-on-stone);
+    font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+    max-width: 32rem;
+  }
+
+  .tabs {
+    display: inline-flex;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding: 4px;
+    border: 1px solid var(--line-on-stone);
+    border-radius: 999px;
+  }
+  [role='tab'] {
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted-on-stone);
+    font: inherit;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background 0.3s var(--ease),
+      color 0.3s var(--ease);
+  }
+  [role='tab'][aria-selected='true'] {
+    background: var(--stone-ink);
+    color: var(--stone);
+  }
+
+  .panel {
+    margin-top: 1.5rem;
+  }
+  .plans {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line-on-stone);
+    border: 1px solid var(--line-on-stone);
+  }
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: clamp(1.5rem, 4vw, 2.4rem);
+    background: var(--stone);
+  }
+  .plan--featured {
+    background: var(--stone-ink);
+    color: var(--stone);
+  }
+  .plan__badge {
+    position: absolute;
+    top: 1.2rem;
+    inset-inline-end: 1.2rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--stone-ink);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .plan__name {
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .plan__price {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-top: 0.6rem;
+    white-space: nowrap;
+  }
+  .plan__meta {
+    font-size: 0.88rem;
+    opacity: 0.7;
+  }
+  @media (min-width: 640px) {
+    .plans {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1080px) {
+    .plans {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .plan {
+      min-height: 15rem;
+      justify-content: flex-end;
+    }
+    .plan__price {
+      font-size: clamp(2.2rem, 2.9vw, 3rem);
+    }
+  }
+
+  .pricing__note {
+    margin-top: 1.8rem;
+  }
+  .pricing__note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted-on-stone);
+    text-underline-offset: 4px;
+  }
+</style>

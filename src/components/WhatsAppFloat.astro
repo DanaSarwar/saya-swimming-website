@@ -1,0 +1,47 @@
+---
+// Floating "message us" button, always reachable with a thumb on phones.
+// Shown only when a WhatsApp number is set in site.ts
+// (in local development it is shown anyway, so the design can be checked).
+import { contact, whatsappHref } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+const show = contact.whatsapp || import.meta.env.DEV;
+const href = whatsappHref(t.whatsappMessage);
+---
+
+{
+  show && (
+    <a class="wa-float" href={href} aria-label={t.whatsappFloat}>
+      <Icon name="chat" size={24} />
+    </a>
+  )
+}
+
+<style>
+  .wa-float {
+    position: fixed;
+    z-index: 40;
+    inset-inline-end: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s var(--ease);
+  }
+  .wa-float:hover {
+    transform: scale(1.06);
+  }
+  @media (min-width: 1080px) {
+    .wa-float {
+      inset-inline-end: 2rem;
+      bottom: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+// Opening hours (with live "Open now"), address and contact buttons.
+// Buttons for empty contact fields in site.ts are simply not shown.
+import { business, contact, hours, whatsappHref } from '../data/site';
+import { useTranslations } from '../i18n';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+const weekOrder = [6, 0, 1, 2, 3, 4, 5]; // Saturday first, as is common in Iraq
+
+const links = [
+  contact.maps && { href: contact.maps, icon: 'pin', label: t.visit.directions, primary: true },
+  contact.whatsapp && { href: whatsappHref(t.whatsappMessage), icon: 'chat', label: t.visit.whatsapp },
+  contact.phone && { href: `tel:${contact.phone.replace(/\s/g, '')}`, icon: 'phone', label: t.visit.call },
+  contact.instagram && { href: contact.instagram, icon: 'instagram', label: t.visit.instagram },
+  contact.snapchat && { href: contact.snapchat, icon: 'snapchat', label: t.visit.snapchat },
+].filter(Boolean) as { href: string; icon: 'pin' | 'chat' | 'phone' | 'instagram' | 'snapchat'; label: string; primary?: boolean }[];
+---
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.visit.eyebrow}</p>
+    <h2 id="visit-title" data-reveal>{t.visit.title}</h2>
+
+    <div class="visit__grid">
+      <div class="hours" data-hours={JSON.stringify(hours)} data-tz={business.timezone} data-reveal>
+        <div class="hours__head">
+          <h3>{t.visit.hoursTitle}</h3>
+          <span class="badge" data-open-badge data-open={t.visit.openNow} data-closed={t.visit.closedNow} hidden></span>
+        </div>
+        <dl>
+          {
+            weekOrder.map((d) => (
+              <div class="hours__row" data-day={d}>
+                <dt>{t.visit.days[d]}</dt>
+                <dd>{hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t.visit.closed}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="find" data-reveal>
+        <h3>{t.visit.addressTitle}</h3>
+        <p class="find__address">{business.name}<br />{business.address}</p>
+        <div class="find__links">
+          {
+            links.map((l) => (
+              <a class:list={['btn', { 'btn--solid': l.primary }]} href={l.href} target="_blank" rel="noopener">
+                <Icon name={l.icon} size={18} />
+                {l.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .visit > .container > .eyebrow {
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: clamp(3.2rem, 11vw, 7.5rem);
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .visit__grid {
+    display: grid;
+    gap: 3.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  @media (min-width: 900px) {
+    .visit__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+  }
+
+  .hours__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .badge:global(.is-open) {
+    color: var(--accent);
+  }
+  .badge:global(.is-closed) {
+    color: #d79a8b;
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .hours__row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .hours__row:global(.is-today) {
+    color: var(--text);
+  }
+  .hours__row:global(.is-today) dt::after {
+    content: ' ·';
+    color: var(--accent);
+  }
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .find__address {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.25;
+  }
+  .find__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

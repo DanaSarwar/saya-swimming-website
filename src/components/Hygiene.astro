@@ -1,0 +1,210 @@
+---
+// Light "stone" section: water-change dates, cleaning robot video, hygiene facts.
+import { water } from '../data/site';
+import { useTranslations } from '../i18n';
+import { Picture } from 'astro:assets';
+import { images } from '../data/images';
+import Icon from './Icon.astro';
+
+const t = useTranslations();
+
+const last = new Date(`${water.lastChange}T00:00:00`);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const iso = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<section class="hygiene" id="hygiene" aria-labelledby="hygiene-title">
+  <div class="container">
+    <div class="hygiene__head">
+      <p class="eyebrow" data-reveal>{t.hygiene.eyebrow}</p>
+      <h2 id="hygiene-title" data-reveal>{t.hygiene.title}</h2>
+      <p class="hygiene__text" data-reveal>{t.hygiene.text}</p>
+    </div>
+
+    <div class="dates" data-reveal>
+      <div class="date-card">
+        <Icon name="drop" size={22} />
+        <p class="date-card__label">{t.hygiene.lastChange}</p>
+        <p class="date-card__value"><time datetime={iso(last)}>{fmt(last)}</time></p>
+      </div>
+      <div class="date-card date-card--next">
+        <Icon name="clock" size={22} />
+        <p class="date-card__label">{t.hygiene.schedule}</p>
+        <dl class="schedule">
+          <div><dt>{t.hygiene.summer}</dt><dd>{t.hygiene.summerValue}</dd></div>
+          <div><dt>{t.hygiene.winter}</dt><dd>{t.hygiene.winterValue}</dd></div>
+        </dl>
+        <p class="date-card__meta date-card__note">{t.hygiene.scheduleNote}</p>
+      </div>
+    </div>
+
+    <div class="hygiene__grid">
+      <figure class="robot" data-reveal>
+        <Picture
+          src={images.robotCleaner}
+          alt={t.hygiene.robot}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 55vw, 100vw"
+          loading="lazy"
+        />
+        <figcaption>{t.hygiene.robot}</figcaption>
+      </figure>
+      <ul class="checklist" data-reveal>
+        {water.filtrationDevice && (
+          <li>
+            <span>{t.hygiene.filtration}</span>
+            <strong>{water.filtrationDevice}</strong>
+          </li>
+        )}
+        {t.hygiene.extras.map((item) => <li><span>{item}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hygiene {
+    background: var(--stone);
+    color: var(--stone-ink);
+    padding-block: clamp(5rem, 12vw, 9rem);
+  }
+  .hygiene .eyebrow {
+    color: var(--muted-on-stone);
+  }
+  .hygiene__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 46rem;
+  }
+  h2 {
+    font-size: clamp(2.8rem, 9vw, 6rem);
+  }
+  .hygiene__text {
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    color: var(--muted-on-stone);
+    margin-top: 0.5rem;
+  }
+
+  .dates {
+    display: grid;
+    gap: 1px;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    background: var(--line-on-stone);
+    border: 1px solid var(--line-on-stone);
+  }
+  .date-card {
+    background: var(--stone);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .date-card--next {
+    background: var(--stone-ink);
+    color: var(--stone);
+  }
+  .date-card__label {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .date-card__value {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .date-card__meta {
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+  .date-card__note {
+    color: var(--accent);
+    opacity: 1;
+  }
+  .schedule {
+    margin: 0.4rem 0 0;
+  }
+  .schedule div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid rgba(235, 229, 219, 0.14);
+  }
+  .schedule dt {
+    opacity: 0.7;
+  }
+  .schedule dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+    line-height: 1.2;
+    text-align: end;
+  }
+  @media (min-width: 700px) {
+    .dates {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hygiene__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  .robot {
+    margin: 0;
+  }
+  .robot :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .robot figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-on-stone);
+  }
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-on-stone);
+  }
+  .checklist li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--line-on-stone);
+  }
+  .checklist li::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.6rem;
+    border-radius: 50%;
+    background: var(--stone-ink);
+  }
+  .checklist span {
+    flex: 1;
+  }
+  @media (min-width: 900px) {
+    .hygiene__grid {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+</style>

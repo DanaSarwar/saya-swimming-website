@@ -1,0 +1,23 @@
+---
+import { useTranslations } from '../i18n';
+const t = useTranslations();
+---
+
+<section class="intro container" id="intro">
+  <p data-reveal>{t.intro.text}</p>
+</section>
+
+<style>
+  .intro {
+    padding-block: clamp(6rem, 16vw, 12rem);
+  }
+  p {
+    max-width: 22em;
+    margin-inline: auto;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    line-height: 1.2;
+  }
+</style>
