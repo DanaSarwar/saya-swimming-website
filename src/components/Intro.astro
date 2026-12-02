@@ -1,6 +1,6 @@
 ---
-import { useTranslations } from '../i18n';
-const t = useTranslations();
+import { getLang, useTranslations } from '../i18n';
+const t = useTranslations(getLang(Astro.url));
 ---
 
 <section class="intro container" id="intro">

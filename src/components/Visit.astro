@@ -2,10 +2,11 @@
 // Opening hours (with live "Open now"), address and contact buttons.
 // Buttons for empty contact fields in site.ts are simply not shown.
 import { business, contact, hours, whatsappHref } from '../data/site';
-import { useTranslations } from '../i18n';
+import { getLang, localDigits, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 
-const t = useTranslations();
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 const weekOrder = [6, 0, 1, 2, 3, 4, 5]; // Saturday first, as is common in Iraq
 
 const links = [
@@ -33,7 +34,7 @@ const links = [
             weekOrder.map((d) => (
               <div class="hours__row" data-day={d}>
                 <dt>{t.visit.days[d]}</dt>
-                <dd>{hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t.visit.closed}</dd>
+                <dd>{hours[d] ? localDigits(`${hours[d]!.open} – ${hours[d]!.close}`, lang) : t.visit.closed}</dd>
               </div>
             ))
           }
@@ -42,7 +43,7 @@ const links = [
 
       <div class="find" data-reveal>
         <h3>{t.visit.addressTitle}</h3>
-        <p class="find__address">{business.name}<br />{business.address}</p>
+        <p class="find__address">{t.brand.fullName}<br />{t.visit.address}</p>
         <div class="find__links">
           {
             links.map((l) => (

@@ -1,16 +1,26 @@
 // All visible English text lives here.
-// To translate the site, copy this file to ckb.ts (Kurdish Sorani) and ar.ts (Arabic)
-// and translate the values — the keys stay the same.
+// Kurdish (ckb.ts) and Arabic (ar.ts) have the same keys: when a text is added
+// here, add it there too.
 // Facts marked TODO came from earlier drafts and must be confirmed by the family.
 
 export const en = {
   meta: {
     title: 'Saya Swimming Pool & Fitness — Women only, Erbil',
     description:
-      'A women-only half-Olympic swimming pool, spa and gym in Erbil. See every space, our membership prices and how we keep the water clean.',
+      'A women-only half-Olympic swimming pool, spa and gym in Erbil. Feel every space and service. Follow our latest updates.',
+  },
+
+  brand: {
+    name: 'Saya',
+    sub: 'Swimming Pool & Fitness',
+    fullName: 'Saya Swimming Pool & Fitness',
+    city: 'Erbil',
+    backToTop: 'Saya Swimming Pool & Fitness — back to top',
   },
 
   nav: {
+    mainLabel: 'Main',
+    mobileLabel: 'Mobile',
     pool: 'Pool',
     spa: 'Spa',
     gym: 'Gym',
@@ -28,13 +38,13 @@ export const en = {
     titleLine2: 'Swimming Pool & Fitness',
     tagline: 'A half-Olympic pool, a spa and a full gym under one roof — made for women.',
     ctaPrimary: 'See prices',
-    ctaMaps: 'Find us on Google Maps',
+    ctaMaps: 'Find us with Google Maps',
     ctaMapsShort: 'Google Maps',
     scroll: 'Scroll',
   },
 
   intro: {
-    text: 'Everything you would want to know before your first visit — every space, every price, and how we keep the water clean. No hidden details.',
+    text: 'Everything you would want to know before your first visit — every space, every price and the hygienic measures.',
   },
 
   pool: {
@@ -47,6 +57,12 @@ export const en = {
       'Warm whirlpool at around 37 °C',
       'Showers and a locker room by the pool',
     ],
+    gallery: {
+      whirlpool: 'Warm whirlpool · around 37 °C',
+      mainPool: 'Half-Olympic pool',
+      showers: 'Pool showers',
+      lockerRoom: 'Pool locker room',
+    },
   },
 
   spa: {
@@ -54,6 +70,7 @@ export const en = {
     title: 'Sauna & Steam',
     text: 'Step out of the water and into the warmth. A traditional sauna and a tiled steam room, a few steps from the pool, for recovery and quiet.',
     facts: ['Traditional wooden sauna', 'Stone-tiled steam room', 'Direct access from the pool deck'],
+    gallery: { sauna: 'Sauna', steamRoom: 'Steam room' },
   },
 
   kids: {
@@ -66,7 +83,7 @@ export const en = {
   hygiene: {
     eyebrow: '04 — Clean water',
     title: 'Clean water, all year',
-    text: 'Our filtration system runs continuously and a robotic cleaner scrubs the pool floor and walls, keeping the water above hygiene standards every day. On top of that, we completely replace the water whenever it is needed, and we always show you when it was last done. Questions about hygiene? Just ask us — we are happy to show you around.',
+    text: 'Our filtration system runs continuously and a robotic cleaner scrubs the pool floor and walls every evening, keeping the water above hygiene standards. On top of that, we completely replace the water whenever it is needed, and we always show you when it was last done. Questions about hygiene? Just ask us — we are happy to show you around.',
     lastChange: 'Last full water change',
     schedule: 'How often we change it',
     summer: 'Summer',
@@ -89,6 +106,14 @@ export const en = {
       'Studio for Zumba and group classes',
       'Separate showers for the gym floor',
     ],
+    gallery: {
+      treadmills: 'Cardio area',
+      bikes: 'Bikes',
+      weightMachine: 'Strength machines',
+      freeWeights: 'Free weights',
+      studio: 'Studio',
+      showers: 'Gym showers',
+    },
   },
 
   more: {
@@ -102,7 +127,7 @@ export const en = {
 
   pricing: {
     eyebrow: '06 — Membership',
-    title: 'Clear prices',
+    title: 'Prices',
     text: 'Our prices, up front. Choose what suits you — and if you have any questions, we are always happy to help.',
     tabs: { adults: 'Adults · 12+', children: 'Children · under 12' },
     plans: {
@@ -115,6 +140,7 @@ export const en = {
     perPeriod: 'per month',
     perMonth: (price: string) => `≈ ${price} per month`,
     bestValue: 'Best value',
+    iqd: 'IQD',
     note: 'Family and group packages are available — message us and we will help.',
     whatsappMessage: 'Hello Saya, I would like to ask about family or group packages.',
   },
@@ -128,6 +154,7 @@ export const en = {
     closed: 'Closed',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     addressTitle: 'Find us',
+    address: 'Waziran, Erbil, Kurdistan Region, Iraq',
     directions: 'Get directions',
     whatsapp: 'WhatsApp',
     call: 'Call',

@@ -1,9 +1,10 @@
 ---
 import { contact } from '../data/site';
-import { useTranslations } from '../i18n';
+import { getLang, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
-const t = useTranslations();
+const t = useTranslations(getLang(Astro.url));
 const links = [
   ['#pool', t.nav.pool],
   ['#spa', t.nav.spa],
@@ -17,14 +18,16 @@ const links = [
 
 <header class="header" data-header>
   <div class="bar">
-    <a href="#top" class="wordmark" aria-label="Saya Swimming Pool & Fitness — back to top">
-      <span class="wordmark__name">Saya</span>
-      <span class="wordmark__sub">Swimming Pool &amp; Fitness</span>
+    <a href="#top" class="wordmark" aria-label={t.brand.backToTop}>
+      <span class="wordmark__name">{t.brand.name}</span>
+      <span class="wordmark__sub">{t.brand.sub}</span>
     </a>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={t.nav.mainLabel}>
       {links.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
+
+    <LanguageSwitcher />
 
     <a class="btn btn--small header__cta" href={contact.maps} target="_blank" rel="noopener">
       <Icon name="pin" size={16} />
@@ -41,7 +44,7 @@ const links = [
 <!-- Outside <header> on purpose: the header's blur effect would otherwise
      trap this full-screen menu inside the header bar. -->
 <div class="mobile-menu" id="mobile-menu" data-menu>
-    <nav aria-label="Mobile">
+    <nav aria-label={t.nav.mobileLabel}>
       {links.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
     <a class="btn btn--solid" href={contact.maps} target="_blank" rel="noopener">
@@ -70,7 +73,7 @@ const links = [
   .bar {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(0.5rem, 2vw, 2rem);
     max-width: var(--max);
     margin-inline: auto;
     padding: 1rem var(--gutter);
@@ -98,11 +101,12 @@ const links = [
     text-transform: uppercase;
     color: var(--muted);
     margin-top: 0.25rem;
+    white-space: nowrap;
   }
 
   .nav {
     display: none;
-    gap: 1.8rem;
+    gap: clamp(1rem, 1.5vw, 1.8rem);
   }
   .nav a {
     font-size: 0.74rem;
@@ -120,6 +124,7 @@ const links = [
     min-height: 40px;
     padding: 0.55rem 1.1rem;
     font-size: 0.7rem;
+    white-space: nowrap;
   }
   .header__cta {
     display: none;

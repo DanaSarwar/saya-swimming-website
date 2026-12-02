@@ -1,5 +1,6 @@
 ---
 // The home page: just the sections, in order. Each one is its own component.
+// Built once per language: / (defaultLang) plus one folder for each other language.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -12,9 +13,13 @@ import Visit from '../components/Visit.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { images } from '../data/images';
-import { useTranslations } from '../i18n';
+import { defaultLang, getLang, langs, useTranslations } from '../i18n';
 
-const t = useTranslations();
+export function getStaticPaths() {
+  return langs.map((l) => ({ params: { lang: l === defaultLang ? undefined : l } }));
+}
+
+const t = useTranslations(getLang(Astro.url));
 ---
 
 <BaseLayout>
@@ -28,10 +33,10 @@ const t = useTranslations();
       {...t.pool}
       video="main-pool"
       gallery={[
-        { src: images.whirlpool, alt: 'Warm whirlpool · around 37 °C' },
-        { src: images.mainPool, alt: 'Half-Olympic pool' },
-        { src: images.poolShowers, alt: 'Pool showers' },
-        { src: images.lockerRoom, alt: 'Pool locker room' },
+        { src: images.whirlpool, alt: t.pool.gallery.whirlpool },
+        { src: images.mainPool, alt: t.pool.gallery.mainPool },
+        { src: images.poolShowers, alt: t.pool.gallery.showers },
+        { src: images.lockerRoom, alt: t.pool.gallery.lockerRoom },
       ]}
     />
 
@@ -40,8 +45,8 @@ const t = useTranslations();
       {...t.spa}
       video="spa"
       gallery={[
-        { src: images.sauna, alt: 'Sauna' },
-        { src: images.steamRoom, alt: 'Steam room' },
+        { src: images.sauna, alt: t.spa.gallery.sauna },
+        { src: images.steamRoom, alt: t.spa.gallery.steamRoom },
       ]}
     />
 
@@ -56,12 +61,12 @@ const t = useTranslations();
       {...t.gym}
       video="gym-cardio"
       gallery={[
-        { src: images.gymTreadmills, alt: 'Cardio area' },
-        { src: images.gymBikes, alt: 'Bikes' },
-        { src: images.gymWeightMachine, alt: 'Strength machines' },
-        { src: images.gymFreeWeights, alt: 'Free weights' },
-        { src: images.zumbaStudio, alt: 'Studio' },
-        { src: images.gymShowers, alt: 'Gym showers' },
+        { src: images.gymTreadmills, alt: t.gym.gallery.treadmills },
+        { src: images.gymBikes, alt: t.gym.gallery.bikes },
+        { src: images.gymWeightMachine, alt: t.gym.gallery.weightMachine },
+        { src: images.gymFreeWeights, alt: t.gym.gallery.freeWeights },
+        { src: images.zumbaStudio, alt: t.gym.gallery.studio },
+        { src: images.gymShowers, alt: t.gym.gallery.showers },
       ]}
     />
 

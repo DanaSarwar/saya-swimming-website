@@ -1,15 +1,16 @@
 ---
 // Light "stone" section: water-change dates, cleaning robot video, hygiene facts.
 import { water } from '../data/site';
-import { useTranslations } from '../i18n';
+import { getLang, languages, useTranslations } from '../i18n';
 import { Picture } from 'astro:assets';
 import { images } from '../data/images';
 import Icon from './Icon.astro';
 
-const t = useTranslations();
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 
 const last = new Date(`${water.lastChange}T00:00:00`);
-const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString(languages[lang].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 ---

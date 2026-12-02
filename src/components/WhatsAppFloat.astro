@@ -3,10 +3,10 @@
 // Shown only when a WhatsApp number is set in site.ts
 // (in local development it is shown anyway, so the design can be checked).
 import { contact, whatsappHref } from '../data/site';
-import { useTranslations } from '../i18n';
+import { getLang, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 
-const t = useTranslations();
+const t = useTranslations(getLang(Astro.url));
 const show = contact.whatsapp || import.meta.env.DEV;
 const href = whatsappHref(t.whatsappMessage);
 ---

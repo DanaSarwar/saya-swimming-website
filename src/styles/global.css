@@ -16,6 +16,7 @@
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Vazirmatn Variable', system-ui, sans-serif; /* Kurdish + Arabic text */
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --max: 1320px;
@@ -79,6 +80,34 @@ p {
 /* Menu links jump to sections; keep their headings clear of the fixed header */
 section[id] {
   scroll-margin-top: 4.5rem;
+}
+
+/* ── Kurdish and Arabic pages (right-to-left) ── */
+html[dir='rtl'] {
+  --font-display: 'Amiri', 'Cormorant Garamond', serif;
+  --font-body: var(--font-arabic);
+}
+/* Arabic script is joined-up: letter spacing would tear words apart */
+html[dir='rtl'] * {
+  letter-spacing: 0 !important;
+  font-style: normal !important; /* it has no italics either */
+  font-variant-numeric: normal !important;
+  text-transform: none !important;
+}
+/* …and it needs more height for dots and marks above and below the line */
+html[dir='rtl'] body {
+  line-height: 1.85;
+}
+html[dir='rtl'] :is(h1, h2, .intro p, .date-card__value, .plan__price, .find__address, .footer__name) {
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Amiri's digits are hard to read at a glance: numbers use the text font */
+html[dir='rtl'] :is(.date-card__value, .plan__price) {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 5.5vw, 2.5rem);
 }
 
 /* ── Reusable building blocks ── */

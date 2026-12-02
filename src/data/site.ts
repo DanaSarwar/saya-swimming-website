@@ -47,7 +47,7 @@ export const water = {
   filtrationDevice: '', // TODO: brand / model of the filtration system
 };
 
-// Prices. `currency` is shown exactly as written.
+// Prices. Each language shows them with its own digits and currency word.
 export type Plan = {
   id: 'day' | 'month' | 'sixMonths' | 'year';
   amount: number;
@@ -71,9 +71,3 @@ export const pricing: Record<'adults' | 'children', Plan[]> = {
     { id: 'year', amount: 500, currency: 'USD', months: 12, featured: true },
   ],
 };
-
-export function formatPrice(amount: number, currency: Plan['currency']) {
-  return currency === 'USD'
-    ? `$${amount.toLocaleString('en-US')}`
-    : `${amount.toLocaleString('en-US')} IQD`;
-}

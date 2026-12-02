@@ -1,10 +1,17 @@
 ---
 // Membership prices with Adults / Children tabs. Prices come from src/data/site.ts.
-import { formatPrice, pricing, whatsappHref } from '../data/site';
-import { useTranslations } from '../i18n';
+import { pricing, whatsappHref, type Plan } from '../data/site';
+import { getLang, languages, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 
-const t = useTranslations();
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const { dir, locale } = languages[lang];
+const formatPrice = (amount: number, currency: Plan['currency']) => {
+  const number = amount.toLocaleString(locale);
+  if (currency === 'IQD') return `${number} ${t.pricing.iqd}`;
+  return dir === 'rtl' ? `${number} $` : `$${number}`;
+};
 const groups = [
   { id: 'adults', label: t.pricing.tabs.adults, plans: pricing.adults },
   { id: 'children', label: t.pricing.tabs.children, plans: pricing.children },

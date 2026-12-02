@@ -27,6 +27,19 @@ if (menuBtn && menu) {
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
 }
 
+/* ── Language menu: close on a tap elsewhere or Escape ── */
+const langMenu = document.querySelector<HTMLDetailsElement>('[data-lang-switcher]');
+if (langMenu) {
+  document.addEventListener('click', (e) => {
+    if (!langMenu.contains(e.target as Node)) langMenu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !langMenu.open) return;
+    langMenu.open = false;
+    langMenu.querySelector('summary')?.focus();
+  });
+}
+
 /* ── 3. Reveal-on-scroll animations ── */
 const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
 if (reducedMotion || !('IntersectionObserver' in window)) {

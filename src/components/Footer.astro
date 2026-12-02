@@ -1,23 +1,24 @@
 ---
-import { business, contact } from '../data/site';
-import { useTranslations } from '../i18n';
+import { contact } from '../data/site';
+import { getLang, localDigits, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 
-const t = useTranslations();
-const year = new Date().getFullYear();
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const year = localDigits(String(new Date().getFullYear()), lang);
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
     <div>
-      <p class="footer__name">Saya</p>
-      <p class="footer__sub">Swimming Pool &amp; Fitness · {t.footer.womenOnly} · {business.city}</p>
+      <p class="footer__name">{t.brand.name}</p>
+      <p class="footer__sub">{t.brand.sub} · {t.footer.womenOnly} · {t.brand.city}</p>
     </div>
     <div class="footer__social">
-      {contact.instagram && <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>}
-      {contact.snapchat && <a href={contact.snapchat} target="_blank" rel="noopener" aria-label="Snapchat"><Icon name="snapchat" /></a>}
+      {contact.instagram && <a href={contact.instagram} target="_blank" rel="noopener" aria-label={t.visit.instagram}><Icon name="instagram" /></a>}
+      {contact.snapchat && <a href={contact.snapchat} target="_blank" rel="noopener" aria-label={t.visit.snapchat}><Icon name="snapchat" /></a>}
     </div>
-    <p class="footer__legal">© {year} {business.name}. {t.footer.rights}</p>
+    <p class="footer__legal">© {year} {t.brand.fullName}. {t.footer.rights}</p>
   </div>
 </footer>
 

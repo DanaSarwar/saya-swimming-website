@@ -4,19 +4,19 @@ import '@fontsource/cormorant-garamond/300.css';
 import '@fontsource/cormorant-garamond/300-italic.css';
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource-variable/inter';
+// Kurdish and Arabic: both contain every Sorani letter. Only downloaded when used.
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource-variable/vazirmatn';
 import '../styles/global.css';
-import { getDir, useTranslations, withBase, type Lang } from '../i18n';
+import { defaultLang, getLang, langHref, languages, langs, useTranslations, withBase } from '../i18n';
 
-interface Props {
-  lang?: Lang;
-}
-const { lang = 'en' } = Astro.props;
+const lang = getLang(Astro.url);
 const t = useTranslations(lang);
 const ogImage = new URL(withBase('videos/hero-pool-poster.webp'), Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang} dir={getDir(lang)}>
+<html lang={lang} dir={languages[lang].dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -24,7 +24,10 @@ const ogImage = new URL(withBase('videos/hero-pool-poster.webp'), Astro.site).hr
     <meta name="description" content={t.meta.description} />
     <meta name="theme-color" content="#0d0f10" />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <link rel="canonical" href={new URL(langHref(lang), Astro.site).href} />
+    <!-- Tells Google which address belongs to which language -->
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(langHref(l), Astro.site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(langHref(defaultLang), Astro.site).href} />
 
     <!-- How the link looks when shared on WhatsApp / Instagram / Google -->
     <meta property="og:type" content="website" />

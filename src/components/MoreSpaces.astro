@@ -2,9 +2,9 @@
 // A tidy mosaic of the smaller spaces (reception, lockers, shop…).
 import { Picture } from 'astro:assets';
 import { images } from '../data/images';
-import { useTranslations } from '../i18n';
+import { getLang, useTranslations } from '../i18n';
 
-const t = useTranslations();
+const t = useTranslations(getLang(Astro.url));
 const items = [
   { src: images.entrance, label: t.more.items.entrance },
   { src: images.shop, label: t.more.items.shop },
