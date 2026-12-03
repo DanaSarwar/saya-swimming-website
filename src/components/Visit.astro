@@ -2,7 +2,7 @@
 // Opening hours (with live "Open now"), address and contact buttons.
 // Buttons for empty contact fields in site.ts are simply not shown.
 import { business, contact, hours, whatsappHref } from '../data/site';
-import { getLang, localDigits, useTranslations } from '../i18n';
+import { formatTime, getLang, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 
 const lang = getLang(Astro.url);
@@ -34,7 +34,7 @@ const links = [
             weekOrder.map((d) => (
               <div class="hours__row" data-day={d}>
                 <dt>{t.visit.days[d]}</dt>
-                <dd>{hours[d] ? localDigits(`${hours[d]!.open} – ${hours[d]!.close}`, lang) : t.visit.closed}</dd>
+                <dd>{hours[d] ? `${formatTime(hours[d]!.open, lang)} – ${formatTime(hours[d]!.close, lang)}` : t.visit.closed}</dd>
               </div>
             ))
           }
@@ -115,7 +115,7 @@ const links = [
     color: var(--accent);
   }
   .badge:global(.is-closed) {
-    color: #d79a8b;
+    color: var(--closed);
   }
   dl {
     margin: 0;

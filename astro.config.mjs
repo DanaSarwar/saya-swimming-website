@@ -7,6 +7,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://danasarwar.github.io',
   base: '/saya-swimming-website',
+  // Kurdish used to live at /ckb/; keep links that were already shared working
+  redirects: { '/ckb': '/saya-swimming-website/' },
   image: {
     // Astro generates every photo in several widths; the browser
     // downloads only the size that fits the visitor's screen.

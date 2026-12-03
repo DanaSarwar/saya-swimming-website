@@ -1,0 +1,43 @@
+---
+// Switches between light and dark mode. Everyone starts in light mode; a tap here
+// is remembered for the next visit (see BaseLayout + main.ts).
+import { getLang, useTranslations } from '../i18n';
+
+const t = useTranslations(getLang(Astro.url));
+---
+
+<button class="theme" type="button" aria-label={t.nav.theme} title={t.nav.theme} data-theme-toggle>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="theme__sun">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path>
+    </g>
+    <path class="theme__moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+  </svg>
+</button>
+
+<style>
+  .theme {
+    display: none; /* shown only when JavaScript can make it work */
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  :global(.js) .theme {
+    display: grid;
+  }
+  /* The icon shows where a tap takes you: sun in dark mode, moon in light mode */
+  .theme__moon,
+  :global([data-theme='light']) .theme__sun {
+    display: none;
+  }
+  :global([data-theme='light']) .theme__moon {
+    display: inline;
+  }
+</style>

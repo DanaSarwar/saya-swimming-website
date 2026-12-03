@@ -3,6 +3,7 @@ import { contact } from '../data/site';
 import { getLang, useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const t = useTranslations(getLang(Astro.url));
 const links = [
@@ -27,6 +28,7 @@ const links = [
       {links.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
 
+    <ThemeToggle />
     <LanguageSwitcher />
 
     <a class="btn btn--small header__cta" href={contact.maps} target="_blank" rel="noopener">
@@ -65,7 +67,7 @@ const links = [
     border-bottom: 1px solid transparent;
   }
   .header:global(.is-scrolled) {
-    background: rgba(13, 15, 16, 0.94);
+    background: var(--bg-header);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-color: var(--line);
@@ -73,7 +75,7 @@ const links = [
   .bar {
     display: flex;
     align-items: center;
-    gap: clamp(0.5rem, 2vw, 2rem);
+    gap: clamp(0.25rem, 1.4vw, 1.5rem);
     max-width: var(--max);
     margin-inline: auto;
     padding: 1rem var(--gutter);
@@ -170,9 +172,9 @@ const links = [
     z-index: 45; /* above the page, below the header bar (so the X stays visible) */
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 2.5rem;
-    padding: 6rem var(--gutter) 3rem;
+    gap: 1.5rem;
+    padding: 5.5rem var(--gutter) 2rem;
+    overflow-y: auto; /* very short screens can scroll the menu */
     background: var(--bg);
     opacity: 0;
     visibility: hidden;
@@ -191,12 +193,30 @@ const links = [
   }
   .mobile-menu nav a {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 10vw, 3rem);
+    font-size: min(2.2rem, 5svh);
     font-weight: 300;
+    line-height: 1.4;
     text-decoration: none;
+  }
+  .mobile-menu nav {
+    margin-top: auto;
   }
   .mobile-menu .btn {
     align-self: flex-start;
+    margin-bottom: auto;
+  }
+
+  /* Phones: make room for the two buttons next to the logo */
+  @media (max-width: 599px) {
+    .wordmark__sub {
+      font-size: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+  }
+  @media (max-width: 359px) {
+    .wordmark__sub {
+      display: none;
+    }
   }
 
   @media (min-width: 1080px) {

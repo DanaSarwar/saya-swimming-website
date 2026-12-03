@@ -20,12 +20,31 @@ if (menuBtn && menu) {
   const setOpen = (open: boolean) => {
     menuBtn.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('is-open', open);
+    header?.classList.toggle('is-menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
   menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
 }
+
+/* ── Light / dark mode: a tap is remembered for the next visit ── */
+const root = document.documentElement;
+const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+const setTheme = (theme: string) => {
+  root.dataset.theme = theme;
+  if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+};
+setTheme(root.dataset.theme ?? 'dark');
+document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Private browsing can block storage; the switch still works for this visit
+  }
+});
 
 /* ── Language menu: close on a tap elsewhere or Escape ── */
 const langMenu = document.querySelector<HTMLDetailsElement>('[data-lang-switcher]');

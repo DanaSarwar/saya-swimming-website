@@ -2,16 +2,12 @@
    Design tokens — change the whole look from here
    ───────────────────────────────────────────── */
 :root {
-  --bg: #0d0f10;
-  --bg-raised: #15191b;
+  /* The same in light and dark mode */
   --stone: #ebe5db;
   --stone-ink: #1a1c1d;
-  --text: #ede7dd;
-  --muted: #a8a197;
   --muted-on-stone: #5d5a55;
-  --line: rgba(237, 231, 221, 0.14);
   --line-on-stone: rgba(26, 28, 29, 0.14);
-  --accent: #8fc7c1; /* soft pool aqua */
+  --aqua: #8fc7c1; /* soft pool aqua */
   --whatsapp: #25d366;
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
@@ -22,8 +18,38 @@
   --max: 1320px;
   --radius: 2px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+/* Dark colours: dark mode, and in light mode everything that lies on a video
+   or photo (.on-media), including the header while it floats over the hero. */
+:root,
+:root[data-theme='light'] :is(.on-media, .header:not(.is-scrolled, .is-menu-open)) {
+  --bg: #0d0f10;
+  --bg-raised: #15191b;
+  --bg-header: rgba(13, 15, 16, 0.94);
+  --text: #ede7dd;
+  --text-soft: rgba(237, 231, 221, 0.86);
+  --muted: #a8a197;
+  --line: rgba(237, 231, 221, 0.14);
+  --accent: var(--aqua);
+  --closed: #d79a8b;
+  color: var(--text);
   color-scheme: dark;
+}
+
+/* Light colours */
+:root[data-theme='light'] {
+  --bg: #fbf9f5;
+  --bg-raised: #ffffff;
+  --bg-header: rgba(251, 249, 245, 0.94);
+  --text: #1a1c1d;
+  --text-soft: rgba(26, 28, 29, 0.86);
+  --muted: #625e57;
+  --line: rgba(26, 28, 29, 0.16);
+  --accent: #1f6f69; /* deeper aqua, readable on white */
+  --closed: #a8442f;
+  color: var(--text);
+  color-scheme: light;
 }
 
 *,
@@ -35,6 +61,13 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+/* Phones: everything 25% larger, like pressing Cmd and + twice. All sizes are
+   in rem, so this one number scales text, buttons and spacing together. */
+@media (max-width: 767px) {
+  html {
+    font-size: 125%;
+  }
 }
 
 body {
@@ -143,6 +176,16 @@ html[dir='rtl'] :is(.date-card__value, .plan__price) {
   transition:
     background 0.3s var(--ease),
     color 0.3s var(--ease);
+}
+.btn svg {
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .btn {
+    padding-inline: 1rem;
+    font-size: min(0.78rem, 3.9vw);
+    letter-spacing: 0.03em;
+  }
 }
 .btn:hover {
   background: var(--text);

@@ -30,6 +30,7 @@ export const en = {
     visit: 'Visit',
     menu: 'Menu',
     close: 'Close',
+    theme: 'Light / dark mode',
   },
 
   hero: {
@@ -49,7 +50,7 @@ export const en = {
 
   pool: {
     eyebrow: '01 — Ground floor',
-    title: 'The Pools',
+    title: 'The Pool',
     text: 'Our half-Olympic pool is the heart of Saya — bright, calm and private. Right next to it, a warm whirlpool is the perfect place to relax after your swim or a session in the spa.',
     facts: [
       '25 m × 12.5 m half-Olympic pool',
@@ -152,6 +153,9 @@ export const en = {
     openNow: 'Open now',
     closedNow: 'Closed now',
     closed: 'Closed',
+    // Written directly after the hour; only used by languages with hour12 (index.ts)
+    am: ' AM',
+    pm: ' PM',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     addressTitle: 'Find us',
     address: 'Waziran, Erbil, Kurdistan Region, Iraq',

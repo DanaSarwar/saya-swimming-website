@@ -16,13 +16,13 @@ const ogImage = new URL(withBase('videos/hero-pool-poster.webp'), Astro.site).hr
 ---
 
 <!doctype html>
-<html lang={lang} dir={languages[lang].dir}>
+<html lang={lang} dir={languages[lang].dir} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
-    <meta name="theme-color" content="#0d0f10" />
+    <meta name="theme-color" content="#fbf9f5" />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <link rel="canonical" href={new URL(langHref(lang), Astro.site).href} />
     <!-- Tells Google which address belongs to which language -->
@@ -35,8 +35,14 @@ const ogImage = new URL(withBase('videos/hero-pool-poster.webp'), Astro.site).hr
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:image" content={ogImage} />
 
-    <!-- Mark that JavaScript runs, before the first paint (enables scroll animations) -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Before the first paint: mark that JavaScript runs (enables scroll animations)
+         and, if the visitor chose dark mode before, use it without a flash of light -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <slot />

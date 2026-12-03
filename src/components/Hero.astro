@@ -7,7 +7,7 @@ import LoopVideo from './LoopVideo.astro';
 const t = useTranslations(getLang(Astro.url));
 ---
 
-<section class="hero" id="top">
+<section class="hero on-media" id="top">
   <div class="hero__media">
     <LoopVideo name="hero-pool" hd />
   </div>
@@ -78,7 +78,7 @@ const t = useTranslations(getLang(Astro.url));
   .hero__tagline {
     max-width: 34rem;
     margin-top: 1.6rem;
-    color: rgba(237, 231, 221, 0.82);
+    color: var(--text-soft);
     font-size: clamp(1rem, 2.6vw, 1.15rem);
   }
   .hero__actions {

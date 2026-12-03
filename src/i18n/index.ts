@@ -7,22 +7,22 @@ import flagUsa from '../assets/flags/us.svg';
 
 export type Lang = 'en' | 'ckb' | 'ar';
 
-/** The language of the main address. The others live under /en/, /ckb/ or /ar/.
- *  To open the site in Kurdish first, change this one word to 'ckb'. */
-export const defaultLang: Lang = 'en';
+/** The language of the main address. The others live under /en/ and /ar/. */
+export const defaultLang: Lang = 'ckb';
 
 interface Language {
   label: string; // the language's own name, shown in the switcher
   dir: 'ltr' | 'rtl';
   locale: string; // for dates and digits
+  hour12?: boolean; // 9 AM – 7 PM instead of 09:00 – 19:00
   flag: { src: string };
   dict: Dictionary;
 }
 
 export const languages: Record<Lang, Language> = {
-  en: { label: 'English', dir: 'ltr', locale: 'en-GB', flag: flagUsa, dict: en },
-  ckb: { label: 'کوردی', dir: 'rtl', locale: 'ckb-IQ-u-nu-arab', flag: flagKurdistan, dict: ckb },
-  ar: { label: 'العربية', dir: 'rtl', locale: 'ar-IQ-u-nu-arab', flag: flagIraq, dict: ar },
+  ckb: { label: 'کوردی', dir: 'rtl', locale: 'ckb-IQ-u-nu-arab', hour12: true, flag: flagKurdistan, dict: ckb },
+  en: { label: 'English', dir: 'ltr', locale: 'en-GB', hour12: true, flag: flagUsa, dict: en },
+  ar: { label: 'العربية', dir: 'rtl', locale: 'ar-IQ-u-nu-arab', hour12: true, flag: flagIraq, dict: ar },
 };
 
 export const langs = Object.keys(languages) as Lang[];
@@ -33,7 +33,7 @@ export function withBase(path: string) {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-/** Address of the page in a language, e.g. /ckb/ */
+/** Address of the page in a language, e.g. /en/ */
 export function langHref(lang: Lang) {
   return withBase(lang === defaultLang ? '' : `${lang}/`);
 }
@@ -51,4 +51,13 @@ export function useTranslations(lang: Lang) {
 /** Show the digits of a text the way the language writes them (19:00 → ١٩:٠٠). */
 export function localDigits(text: string, lang: Lang) {
   return languages[lang].dir === 'rtl' ? text.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]) : text;
+}
+
+/** Show a time from site.ts the way the language says it (19:00 → ٧ی ئێوارە). */
+export function formatTime(time: string, lang: Lang) {
+  const { hour12, dict } = languages[lang];
+  if (!hour12) return localDigits(time, lang);
+  const [h, m] = time.split(':').map(Number);
+  const clock = `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
+  return localDigits(clock, lang) + (h < 12 ? dict.visit.am : dict.visit.pm);
 }

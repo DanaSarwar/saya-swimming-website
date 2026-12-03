@@ -38,7 +38,7 @@ const others = langs.filter((l) => l !== lang);
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding-inline: 0.5rem;
+    padding-inline: 0.35rem;
     font-size: 0.85rem;
     cursor: pointer;
     list-style: none;
@@ -51,7 +51,7 @@ const others = langs.filter((l) => l !== lang);
     height: 18px;
     border-radius: 3px;
     object-fit: cover;
-    box-shadow: 0 0 0 1px rgba(237, 231, 221, 0.25);
+    box-shadow: 0 0 0 1px var(--line);
   }
   img,
   .lang__chevron {
@@ -97,6 +97,6 @@ const others = langs.filter((l) => l !== lang);
     font-family: var(--font-arabic);
   }
   li a:hover {
-    background: rgba(237, 231, 221, 0.08);
+    background: var(--line);
   }
 </style>
